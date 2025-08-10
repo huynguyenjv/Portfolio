@@ -1,7 +1,10 @@
 import Section from "../ui/Section";
 import Button from "../ui/Button";
+import { siteContent } from "../../data/content";
 
 export default function HeroSection() {
+  const { hero } = siteContent;
+
   return (
     <Section id="home" className="relative min-h-[80vh] bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 overflow-hidden">
       {/* Background decorations */}
@@ -21,7 +24,7 @@ export default function HeroSection() {
             data-aos-delay="100"
           >
             <span className="w-2 h-2 bg-green-400 rounded-full mr-2 animate-pulse"></span>
-            <span className="text-sm text-gray-300 font-medium">Available for new projects</span>
+            <span className="text-sm text-gray-300 font-medium">{hero.greeting}</span>
           </div>
 
           {/* Main heading */}
@@ -30,9 +33,9 @@ export default function HeroSection() {
             data-aos="fade-up"
             data-aos-delay="200"
           >
-            Hi, I'm a{' '}
+            {hero.headline.prefix}{' '}
             <span className="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
-              Backend Developer
+              {hero.headline.highlight}
             </span>
           </h1>
 
@@ -42,8 +45,7 @@ export default function HeroSection() {
             data-aos="fade-up"
             data-aos-delay="300"
           >
-            I build scalable backend systems and microservices. Specialized in Java Spring Boot, 
-            Python, React.js, and modern distributed architecture with Kafka, Elasticsearch, and cloud technologies.
+            {hero.subtitle}
           </p>
 
           {/* Action buttons */}
@@ -57,14 +59,14 @@ export default function HeroSection() {
               size="lg"
               onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}
             >
-              View Projects
+              {hero.buttons.projects}
             </Button>
             <Button 
               variant="outline" 
               size="lg"
               onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
             >
-              Contact Me
+              {hero.buttons.contact}
             </Button>
           </div>
 
@@ -74,33 +76,26 @@ export default function HeroSection() {
             data-aos="fade-up"
             data-aos-delay="500"
           >
-            <div className="text-center" data-aos="zoom-in" data-aos-delay="600">
-              <div className="text-2xl md:text-3xl font-bold text-white mb-1">5+</div>
-              <div className="text-sm text-gray-400">Years Experience</div>
-            </div>
-            <div className="text-center" data-aos="zoom-in" data-aos-delay="700">
-              <div className="text-2xl md:text-3xl font-bold text-white mb-1">30+</div>
-              <div className="text-sm text-gray-400">Backend Services</div>
-            </div>
-            <div className="text-center" data-aos="zoom-in" data-aos-delay="800">
-              <div className="text-2xl md:text-3xl font-bold text-white mb-1">99.9%</div>
-              <div className="text-sm text-gray-400">System Uptime</div>
-            </div>
-            <div className="text-center" data-aos="zoom-in" data-aos-delay="900">
-              <div className="text-2xl md:text-3xl font-bold text-white mb-1">24/7</div>
-              <div className="text-sm text-gray-400">API Monitoring</div>
-            </div>
+            {hero.stats.map((stat, index) => (
+              <div key={stat.label} className="text-center" data-aos="zoom-in" data-aos-delay={600 + (index * 100)}>
+                <div className="text-2xl md:text-3xl font-bold text-white mb-1">{stat.value}</div>
+                <div className="text-sm text-gray-400">{stat.label}</div>
+              </div>
+            ))}
           </div>
         </div>
 
         {/* Scroll indicator */}
-        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
-          <div className="flex flex-col items-center text-gray-400">
-            <span className="text-sm mb-2">Explore More</span>
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <div className="absolute bottom-4 sm:bottom-8 inset-x-0 flex justify-center animate-bounce">
+          <button 
+            onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}
+            className="flex flex-col items-center text-gray-400 hover:text-blue-400 transition-colors cursor-pointer group px-4"
+          >
+            <span className="text-xs sm:text-sm mb-2 group-hover:text-blue-400 text-center">{hero.scrollText}</span>
+            <svg className="w-4 h-4 sm:w-5 sm:h-5 group-hover:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
             </svg>
-          </div>
+          </button>
         </div>
       </div>
     </Section>

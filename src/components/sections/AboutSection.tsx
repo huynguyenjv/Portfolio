@@ -1,41 +1,13 @@
 import Section from "../ui/Section";
 import AvatarDev from "../../assets/img1.jpg"
+import { siteContent, personalInfo } from "../../data/content";
+import { aboutSkills } from "../../data/skills";
 
 export default function AboutSection() {
-  const skills = [
-    { name: 'Java & Spring Boot', level: 95 },
-    { name: 'Microservices Architecture', level: 90 },
-    { name: 'Python Development', level: 85 },
-    { name: 'React.js & Frontend', level: 80 },
-    { name: 'Apache Kafka & Messaging', level: 88 },
-    { name: 'Elasticsearch & Search', level: 85 },
-    { name: 'Keycloak & Security', level: 82 },
-    { name: 'LLM Integration & AI', level: 75 },
-  ];
-
-  const experiences = [
-    {
-      id: 'exp-1',
-      title: 'Senior Backend Developer',
-      company: 'Enterprise Solutions Inc.',
-      period: '2022 - Present',
-      description: 'Lead backend development with Spring Boot microservices, Kafka messaging, and cloud architecture'
-    },
-    {
-      id: 'exp-2',
-      title: 'Java Developer',
-      company: 'Fintech Startup',
-      period: '2020 - 2022',
-      description: 'Built scalable financial systems with Java, integrated payment gateways and implemented security with Keycloak'
-    },
-    {
-      id: 'exp-3',
-      title: 'Full Stack Developer',
-      company: 'Tech Agency',
-      period: '2019 - 2020',
-      description: 'Started career developing web applications with Java Spring and React.js frontend'
-    }
-  ];
+  const { about } = siteContent;
+  
+  // Use centralized skills data
+  const skills = aboutSkills;
 
   return (
     <Section id="about" className="bg-gray-900">
@@ -43,11 +15,10 @@ export default function AboutSection() {
         {/* Section Header */}
         <div className="text-center mb-16" data-aos="fade-up">
           <h2 className="text-3xl md:text-5xl font-bold text-white mb-6">
-            About <span className="text-blue-400">Me</span>
+            {about.title}
           </h2>
           <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-            With 5+ years of experience in backend development, I'm passionate about building 
-            scalable distributed systems and integrating cutting-edge technologies like AI/ML.
+            {about.subtitle}
           </p>
         </div>
 
@@ -61,8 +32,8 @@ export default function AboutSection() {
                   <div className="w-40 h-40 bg-gradient-to-br from-blue-600 to-purple-600 rounded-full mx-auto mb-4">
                     <img src={AvatarDev} alt="Profile" className="w-full h-full rounded-full object-cover" />
                   </div>
-                  <p className="text-primary-400 font-semibold text-xl">Nguyen Mai Bao Huy</p>
-                    <p className="text-gray-400 mt-2">Backend Developer</p>
+                  <p className="text-primary-400 font-semibold text-xl">{personalInfo.name}</p>
+                    <p className="text-gray-400 mt-2">{personalInfo.title}</p>
                 </div>
               </div>
               {/* Decorative elements */}
@@ -72,22 +43,12 @@ export default function AboutSection() {
 
             {/* Quick facts */}
             <div className="grid grid-cols-2 gap-6 max-w-md mx-auto" data-aos="fade-up" data-aos-delay="200">
-              <div className="text-center p-4 bg-gray-800 border border-gray-700 rounded-xl" data-aos="flip-up" data-aos-delay="300">
-                <div className="text-2xl font-bold text-blue-400 mb-1">5+</div>
-                <div className="text-sm text-gray-400">Years Experience</div>
+            {about.quickFacts.map((fact, index) => (
+              <div key={fact.label} className="text-center p-4 bg-gray-800 border border-gray-700 rounded-xl" data-aos="flip-up" data-aos-delay={300 + (index * 100)}>
+                <div className="text-2xl font-bold text-blue-400 mb-1">{fact.value}</div>
+                <div className="text-sm text-gray-400">{fact.label}</div>
               </div>
-              <div className="text-center p-4 bg-gray-800 border border-gray-700 rounded-xl" data-aos="flip-up" data-aos-delay="400">
-                <div className="text-2xl font-bold text-blue-400 mb-1">30+</div>
-                <div className="text-sm text-gray-400">Services Built</div>
-              </div>
-              <div className="text-center p-4 bg-gray-800 border border-gray-700 rounded-xl" data-aos="flip-up" data-aos-delay="500">
-                <div className="text-2xl font-bold text-blue-400 mb-1">15+</div>
-                <div className="text-sm text-gray-400">Technologies</div>
-              </div>
-              <div className="text-center p-4 bg-gray-800 border border-gray-700 rounded-xl" data-aos="flip-up" data-aos-delay="600">
-                <div className="text-2xl font-bold text-blue-400 mb-1">99.9%</div>
-                <div className="text-sm text-gray-400">System Uptime</div>
-              </div>
+            ))}
             </div>
           </div>
 
@@ -95,7 +56,7 @@ export default function AboutSection() {
           <div className="space-y-12" data-aos="fade-left">
             {/* Skills */}
             <div data-aos="fade-up" data-aos-delay="200">
-              <h3 className="text-2xl font-bold text-white mb-8">Technical Skills</h3>
+              <h3 className="text-2xl font-bold text-white mb-8">{about.skillsHeading}</h3>
               <div className="space-y-6">
                 {skills.map((skill, index) => (
                   <div key={skill.name} className="space-y-2" data-aos="slide-right" data-aos-delay={100 + index * 50}>
@@ -116,9 +77,9 @@ export default function AboutSection() {
 
             {/* Experience timeline */}
             <div data-aos="fade-up" data-aos-delay="400">
-              <h3 className="text-2xl font-bold text-white mb-8">Work Experience</h3>
+              <h3 className="text-2xl font-bold text-white mb-8">{about.experienceHeading}</h3>
               <div className="space-y-6">
-                {experiences.map((exp, index) => (
+                {about.experiences.map((exp, index) => (
                   <div 
                     key={exp.id} 
                     className="relative pl-8 pb-6 border-l-2 border-blue-600 last:border-l-0"

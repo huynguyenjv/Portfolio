@@ -12,6 +12,10 @@ import ContactSection from './components/sections/ContactSection';
 
 export default function App() {
   useEffect(() => {
+    // Set document title
+    document.title = 'Huy Nguyen Portfolio - Backend Developer';
+    
+    // Initialize AOS animations
     AOS.init({
       duration: 1000,
       once: true,
