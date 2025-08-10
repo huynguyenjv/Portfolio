@@ -41,7 +41,7 @@ export default function AboutSection() {
     <Section id="about" className="bg-gray-900">
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
-        <div className="text-center mb-16">
+        <div className="text-center mb-16" data-aos="fade-up">
           <h2 className="text-3xl md:text-5xl font-bold text-white mb-6">
             About <span className="text-blue-400">Me</span>
           </h2>
@@ -53,9 +53,9 @@ export default function AboutSection() {
 
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           {/* Left side - Image and intro */}
-          <div className="space-y-8">
+          <div className="space-y-8" data-aos="fade-right">
             {/* Profile image placeholder */}
-            <div className="relative">
+            <div className="relative" data-aos="zoom-in" data-aos-delay="100">
               <div className="w-80 h-80 mx-auto bg-gradient-to-br from-gray-800 to-gray-700 rounded-3xl shadow-large flex items-center justify-center border border-gray-700">
                 <div className="text-center">
                   <div className="w-40 h-40 bg-gradient-to-br from-blue-600 to-purple-600 rounded-full mx-auto mb-4">
@@ -71,20 +71,20 @@ export default function AboutSection() {
             </div>
 
             {/* Quick facts */}
-            <div className="grid grid-cols-2 gap-6 max-w-md mx-auto">
-              <div className="text-center p-4 bg-gray-800 border border-gray-700 rounded-xl">
+            <div className="grid grid-cols-2 gap-6 max-w-md mx-auto" data-aos="fade-up" data-aos-delay="200">
+              <div className="text-center p-4 bg-gray-800 border border-gray-700 rounded-xl" data-aos="flip-up" data-aos-delay="300">
                 <div className="text-2xl font-bold text-blue-400 mb-1">5+</div>
                 <div className="text-sm text-gray-400">Years Experience</div>
               </div>
-              <div className="text-center p-4 bg-gray-800 border border-gray-700 rounded-xl">
+              <div className="text-center p-4 bg-gray-800 border border-gray-700 rounded-xl" data-aos="flip-up" data-aos-delay="400">
                 <div className="text-2xl font-bold text-blue-400 mb-1">30+</div>
                 <div className="text-sm text-gray-400">Services Built</div>
               </div>
-              <div className="text-center p-4 bg-gray-800 border border-gray-700 rounded-xl">
+              <div className="text-center p-4 bg-gray-800 border border-gray-700 rounded-xl" data-aos="flip-up" data-aos-delay="500">
                 <div className="text-2xl font-bold text-blue-400 mb-1">15+</div>
                 <div className="text-sm text-gray-400">Technologies</div>
               </div>
-              <div className="text-center p-4 bg-gray-800 border border-gray-700 rounded-xl">
+              <div className="text-center p-4 bg-gray-800 border border-gray-700 rounded-xl" data-aos="flip-up" data-aos-delay="600">
                 <div className="text-2xl font-bold text-blue-400 mb-1">99.9%</div>
                 <div className="text-sm text-gray-400">System Uptime</div>
               </div>
@@ -92,13 +92,13 @@ export default function AboutSection() {
           </div>
 
           {/* Right side - Skills and experience */}
-          <div className="space-y-12">
+          <div className="space-y-12" data-aos="fade-left">
             {/* Skills */}
-            <div>
+            <div data-aos="fade-up" data-aos-delay="200">
               <h3 className="text-2xl font-bold text-white mb-8">Technical Skills</h3>
               <div className="space-y-6">
-                {skills.map((skill) => (
-                  <div key={skill.name} className="space-y-2">
+                {skills.map((skill, index) => (
+                  <div key={skill.name} className="space-y-2" data-aos="slide-right" data-aos-delay={100 + index * 50}>
                     <div className="flex justify-between items-center">
                       <span className="text-gray-300 font-medium">{skill.name}</span>
                       <span className="text-blue-400 font-bold">{skill.level}%</span>
@@ -115,11 +115,16 @@ export default function AboutSection() {
             </div>
 
             {/* Experience timeline */}
-            <div>
+            <div data-aos="fade-up" data-aos-delay="400">
               <h3 className="text-2xl font-bold text-white mb-8">Work Experience</h3>
               <div className="space-y-6">
-                {experiences.map((exp) => (
-                  <div key={exp.id} className="relative pl-8 pb-6 border-l-2 border-blue-600 last:border-l-0">
+                {experiences.map((exp, index) => (
+                  <div 
+                    key={exp.id} 
+                    className="relative pl-8 pb-6 border-l-2 border-blue-600 last:border-l-0"
+                    data-aos="fade-left" 
+                    data-aos-delay={200 + index * 100}
+                  >
                     <div className="absolute -left-2 top-0 w-4 h-4 bg-blue-500 rounded-full"></div>
                     <div className="bg-gray-800 p-6 rounded-xl border border-gray-700">
                       <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-2">

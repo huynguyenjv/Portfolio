@@ -15,13 +15,21 @@ export default function HeroSection() {
       <div className="relative z-10 flex flex-col justify-center items-center min-h-[80vh] py-16">
         <div className="text-center max-w-5xl mx-auto px-4">
           {/* Greeting */}
-          <div className="inline-flex items-center px-4 py-2 bg-gray-800/80 backdrop-blur-sm border border-gray-700 rounded-full mb-8 animate-slide-down">
+          <div 
+            className="inline-flex items-center px-4 py-2 bg-gray-800/80 backdrop-blur-sm border border-gray-700 rounded-full mb-8"
+            data-aos="fade-down"
+            data-aos-delay="100"
+          >
             <span className="w-2 h-2 bg-green-400 rounded-full mr-2 animate-pulse"></span>
             <span className="text-sm text-gray-300 font-medium">Available for new projects</span>
           </div>
 
           {/* Main heading */}
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 animate-slide-up">
+          <h1 
+            className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6"
+            data-aos="fade-up"
+            data-aos-delay="200"
+          >
             Hi, I'm a{' '}
             <span className="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
               Backend Developer
@@ -29,13 +37,21 @@ export default function HeroSection() {
           </h1>
 
           {/* Subtitle */}
-          <p className="text-lg md:text-xl text-gray-300 mb-8 max-w-3xl mx-auto leading-relaxed animate-slide-up animation-delay-75">
+          <p 
+            className="text-lg md:text-xl text-gray-300 mb-8 max-w-3xl mx-auto leading-relaxed"
+            data-aos="fade-up"
+            data-aos-delay="300"
+          >
             I build scalable backend systems and microservices. Specialized in Java Spring Boot, 
             Python, React.js, and modern distributed architecture with Kafka, Elasticsearch, and cloud technologies.
           </p>
 
           {/* Action buttons */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12 animate-slide-up animation-delay-150">
+          <div 
+            className="flex flex-col sm:flex-row gap-4 justify-center mb-12"
+            data-aos="fade-up"
+            data-aos-delay="400"
+          >
             <Button 
               variant="primary" 
               size="lg"
@@ -53,20 +69,24 @@ export default function HeroSection() {
           </div>
 
           {/* Stats or highlights */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-2xl mx-auto animate-fade-in animation-delay-300">
-            <div className="text-center">
+          <div 
+            className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-2xl mx-auto"
+            data-aos="fade-up"
+            data-aos-delay="500"
+          >
+            <div className="text-center" data-aos="zoom-in" data-aos-delay="600">
               <div className="text-2xl md:text-3xl font-bold text-white mb-1">5+</div>
               <div className="text-sm text-gray-400">Years Experience</div>
             </div>
-            <div className="text-center">
+            <div className="text-center" data-aos="zoom-in" data-aos-delay="700">
               <div className="text-2xl md:text-3xl font-bold text-white mb-1">30+</div>
               <div className="text-sm text-gray-400">Backend Services</div>
             </div>
-            <div className="text-center">
+            <div className="text-center" data-aos="zoom-in" data-aos-delay="800">
               <div className="text-2xl md:text-3xl font-bold text-white mb-1">99.9%</div>
               <div className="text-sm text-gray-400">System Uptime</div>
             </div>
-            <div className="text-center">
+            <div className="text-center" data-aos="zoom-in" data-aos-delay="900">
               <div className="text-2xl md:text-3xl font-bold text-white mb-1">24/7</div>
               <div className="text-sm text-gray-400">API Monitoring</div>
             </div>

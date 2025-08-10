@@ -211,7 +211,7 @@ export default function SkillsSection() {
     <Section id="skills" className="bg-gray-800">
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
-        <div className="text-center mb-16">
+        <div className="text-center mb-16" data-aos="fade-up">
           <h2 className="text-3xl md:text-5xl font-bold text-white mb-6">
             Technical <span className="text-blue-400">Skills</span>
           </h2>
@@ -221,7 +221,7 @@ export default function SkillsSection() {
           </p>
 
           {/* View toggle */}
-          <div className="flex justify-center mb-8">
+          <div className="flex justify-center mb-8" data-aos="fade-up" data-aos-delay="100">
             <div className="bg-gray-700 p-1 rounded-lg">
               <button
                 onClick={() => setViewMode('grid')}
@@ -248,24 +248,29 @@ export default function SkillsSection() {
         </div>
 
         {/* Featured Skills */}
-        <div className="mb-16">
+        <div className="mb-16" data-aos="fade-up" data-aos-delay="200">
           <h3 className="text-2xl font-bold text-white mb-8 text-center">Core Expertise</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {featuredSkills.map((skill) => (
-              <SkillCard 
-                key={skill.id} 
-                skill={skill} 
-                variant="card"
-                featured={true}
-                viewMode="grid"
-              />
+            {featuredSkills.map((skill, index) => (
+              <div
+                key={skill.id}
+                data-aos="zoom-in"
+                data-aos-delay={250 + index * 100}
+              >
+                <SkillCard 
+                  skill={skill} 
+                  variant="card"
+                  featured={true}
+                  viewMode="grid"
+                />
+              </div>
             ))}
           </div>
         </div>
 
         {/* Category Filter */}
-        <div className="flex flex-wrap justify-center gap-3 mb-12">
-          {categories.map((category) => (
+        <div className="flex flex-wrap justify-center gap-3 mb-12" data-aos="fade-up" data-aos-delay="400">
+          {categories.map((category, index) => (
             <button
               key={category.key}
               onClick={() => setSelectedCategory(category.key)}
@@ -274,6 +279,8 @@ export default function SkillsSection() {
                   ? 'bg-blue-600 text-white'
                   : 'bg-gray-700 text-gray-300 hover:bg-gray-600 hover:text-white'
               }`}
+              data-aos="fade-up"
+              data-aos-delay={450 + index * 50}
             >
               {category.label} ({category.count})
             </button>
@@ -285,33 +292,38 @@ export default function SkillsSection() {
           viewMode === 'grid' 
             ? 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6' 
             : 'space-y-4'
-        }`}>
-          {filteredSkills.map((skill) => (
-            <SkillCard 
-              key={skill.id} 
-              skill={skill} 
-              variant={viewMode === 'list' ? 'compact' : 'card'}
-              featured={skill.isFeatured}
-              viewMode={viewMode}
-            />
+        }`} data-aos="fade-up" data-aos-delay="500">
+          {filteredSkills.map((skill, index) => (
+            <div
+              key={skill.id}
+              data-aos={viewMode === 'grid' ? 'flip-up' : 'slide-right'}
+              data-aos-delay={550 + index * 50}
+            >
+              <SkillCard 
+                skill={skill} 
+                variant={viewMode === 'list' ? 'compact' : 'card'}
+                featured={skill.isFeatured}
+                viewMode={viewMode}
+              />
+            </div>
           ))}
         </div>
 
         {/* Skills Summary */}
-        <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-8 max-w-3xl mx-auto">
-          <div className="text-center p-6 bg-gray-700 rounded-xl">
+        <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-8 max-w-3xl mx-auto" data-aos="fade-up" data-aos-delay="600">
+          <div className="text-center p-6 bg-gray-700 rounded-xl" data-aos="zoom-in" data-aos-delay="650">
             <div className="text-3xl font-bold text-blue-400 mb-2">{skills.length}</div>
             <div className="text-gray-300">Total Skills</div>
           </div>
-          <div className="text-center p-6 bg-gray-700 rounded-xl">
+          <div className="text-center p-6 bg-gray-700 rounded-xl" data-aos="zoom-in" data-aos-delay="700">
             <div className="text-3xl font-bold text-blue-400 mb-2">{featuredSkills.length}</div>
             <div className="text-gray-300">Core Skills</div>
           </div>
-          <div className="text-center p-6 bg-gray-700 rounded-xl">
+          <div className="text-center p-6 bg-gray-700 rounded-xl" data-aos="zoom-in" data-aos-delay="750">
             <div className="text-3xl font-bold text-blue-400 mb-2">5+</div>
             <div className="text-gray-300">Years Experience</div>
           </div>
-          <div className="text-center p-6 bg-gray-700 rounded-xl">
+          <div className="text-center p-6 bg-gray-700 rounded-xl" data-aos="zoom-in" data-aos-delay="800">
             <div className="text-3xl font-bold text-blue-400 mb-2">30+</div>
             <div className="text-gray-300">Projects Built</div>
           </div>

@@ -124,7 +124,12 @@ export default function ContactFormComponent() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="bg-gray-800 rounded-2xl shadow-soft border border-gray-700 p-8 space-y-6">
+    <form 
+      onSubmit={handleSubmit} 
+      className="bg-gray-800 rounded-2xl shadow-soft border border-gray-700 p-8 space-y-6"
+      data-aos="fade-up"
+      data-aos-delay="100"
+    >
       {submitStatus === 'error' && (
         <div className="bg-red-50 border border-red-200 rounded-lg p-4 mb-6">
           <div className="flex items-center">
