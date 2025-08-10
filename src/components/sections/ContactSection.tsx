@@ -1,4 +1,3 @@
-import React from 'react';
 import { Mail, Phone, MapPin, Clock, Github, Linkedin, Facebook } from 'lucide-react';
 import ContactForm from '../ui/ContactForm';
 import { siteContent } from '../../data/content';
