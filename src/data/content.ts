@@ -35,17 +35,17 @@ export const siteContent = {
       contact: "Contact Me"
     },
     stats: [
-      { value: "5+", label: "Years Experience" },
-      { value: "30+", label: "Backend Services" },
-      { value: "99.9%", label: "System Uptime" },
-      { value: "24/7", label: "API Monitoring" }
-    ]
+        { value: "20+", label: "Projects & Research Works" },
+        { value: "2+", label: "Microservices Built" },
+        { value: "99.9%", label: "System Reliability" },
+        { value: "4+", label: "AI & Data Pipelines Delivered" }
+      ]
   },
 
   // About Section
   about: {
     title: "About Me",
-    subtitle: "With 5+ years of experience in backend development, I'm passionate about building scalable distributed systems and integrating cutting-edge technologies like AI/ML.",
+    subtitle: "With 1+ years of experience in backend development, I'm passionate about building scalable distributed systems and integrating cutting-edge technologies like AI/ML.",
     skillsHeading: "Technical Skills",
     experienceHeading: "Work Experience",
     quickFacts: [
@@ -57,26 +57,27 @@ export const siteContent = {
     experiences: [
       {
         id: 'exp-1',
-        title: 'Senior Backend Developer',
-        company: 'Enterprise Solutions Inc.',
-        period: '2022 - Present',
-        description: 'Lead backend development with Spring Boot microservices, Kafka messaging, and cloud architecture'
+        title: 'Software Engineer in Test',
+        company: 'AGEST VIET NAM',
+        period: '2024 - Present',
+        description: 'Designed and implemented a custom E2E automation framework with Karate for a large-scale banking system, boosting test coverage and reducing execution time by 40%.'
       },
       {
         id: 'exp-2',
-        title: 'Java Developer',
-        company: 'Fintech Startup',
-        period: '2020 - 2022',
-        description: 'Built scalable financial systems with Java, integrated payment gateways and implemented security with Keycloak'
+        title: 'Fullstack Developer (Remote Freelance)',
+        company: 'RUBIK GROUP',
+        period: '2024 - 2025',
+        description: 'Built a full-featured e-learning platform with course management, online testing, and certification tracking, enabling seamless user experience for thousands of learners.'
       },
       {
         id: 'exp-3',
-        title: 'Full Stack Developer',
-        company: 'Tech Agency',
-        period: '2019 - 2020',
-        description: 'Started career developing web applications with Java Spring and React.js frontend'
+        title: 'Fullstack Developer',
+        company: 'AVG TEAM',
+        period: '2023 - Present',
+        description: 'Developed web applications for education, e-commerce, and legal sectors, integrating NLP for advanced search, automated data analysis, and interactive user engagement.'
       }
     ]
+
   },
 
   // Skills Section
@@ -97,24 +98,62 @@ export const siteContent = {
   },
 
   // Projects Section
-  projects: {
-    title: "Featured Projects",
-    subtitle: "Explore some of the projects I've worked on, from personal websites to enterprise applications. Each project is a journey of learning and creativity.",
-    stats: {
-      completedLabel: "Completed Projects",
-      featuredLabel: "Featured Projects", 
-      technologiesLabel: "Technologies"
-    },
-    cta: {
-      title: "Have a project idea?",
-      description: "I'm always ready to listen and discuss new ideas. Let's connect so we can create something amazing together!",
-      buttonText: "Let's Talk"
-    },
-    emptyState: {
-      title: "No projects found",
-      description: "There are no projects in this category."
-    }
+ projects: {
+  title: "Highlighted Projects",
+  subtitle: "From AI-powered legal chatbots to e-signature platforms and waste classification AI, here are some of my most impactful works. Each project reflects my passion for scalable, reliable, and user-focused solutions.",
+  stats: {
+    completedLabel: "Completed Projects",
+    featuredLabel: "Showcased Projects", 
+    technologiesLabel: "Tech Stack"
   },
+  cta: {
+    title: "Got a Project in Mind?",
+    description: "Whether it's an AI system, a microservice architecture, or a complete web platform, I'm ready to bring your ideas to life with clean code and solid architecture.",
+    buttonText: "Start a Conversation"
+  },
+  emptyState: {
+    title: "No Projects Yet",
+    description: "Looks like this category is empty. Check back soon for updates!"
+  },
+  featured: [
+    {
+      id: "proj-1",
+      name: "LegalWise – AI Legal Consultation Platform",
+      description: "Developed a Vietnamese legal chatbot using RAG (Retrieval-Augmented Generation) with ChromaDB, SentenceTransformers, and PhoGPT, enabling accurate legal Q&A and document retrieval.",
+      technologies: ["Python", "Flask", "ChromaDB", "Kafka", "Keycloak", "Transformers"],
+      link: "https://github.com/yourusername/legalwise"
+    },
+    {
+      id: "proj-2",
+      name: "E-Signature Platform",
+      description: "Built a full-featured electronic signature system with document management, form fields, audit trails, and secure signature workflows, similar to DocuSign.",
+      technologies: ["Spring Boot", "ReactJS", "MySQL", "Redis", "Kafka", "PDF.js"],
+      link: "https://github.com/yourusername/esignature"
+    },
+    {
+      id: "proj-3",
+      name: "Waste Classification with Mask R-CNN",
+      description: "Created an AI model using Detectron2 and the TACO dataset (plus augmented data) to classify and segment waste types, aimed at supporting smart recycling systems.",
+      technologies: ["Python", "Detectron2", "PyTorch", "OpenCV", "TACO Dataset"],
+      link: "https://github.com/yourusername/waste-classification"
+    },
+    {
+      id: "proj-4",
+      name: "HIJOB – Job Search Platform",
+      description: "Developed a job search system with Elasticsearch-powered search, matching job seekers with employers in real time, and providing analytics for recruiters.",
+      technologies: ["Spring Boot", "Elasticsearch", "ReactJS", "MySQL"],
+      link: "https://github.com/yourusername/hijob"
+    },
+    {
+      id: "proj-5",
+      name: "Automation Testing Framework for Banking",
+      description: "Designed a custom E2E automation framework using Karate for a banking platform, significantly improving test coverage and reducing execution time.",
+      technologies: ["Karate", "Java", "Cucumber", "Jenkins"],
+      link: "https://github.com/yourusername/banking-test-framework"
+    }
+  ]
+}
+
 
   // Contact Section
   contact: {
