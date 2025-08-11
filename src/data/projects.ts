@@ -3,177 +3,116 @@ import { getTechnologiesByIds } from './technologies';
 
 export const projectsData: Project[] = [
   {
-    id: 'product-management-system',
-    title: 'Product Management System',
-    description: 'Enterprise-grade product management system built with Java Spring Boot microservices architecture. Features include real-time inventory tracking, automated reporting, and distributed caching with Redis.',
+    id: 'legalwise-ai-chatbot',
+    title: 'LegalWise – AI Legal Consultation Platform',
+    description: 'Vietnamese legal chatbot using RAG (Retrieval-Augmented Generation) with ChromaDB, SentenceTransformers, and PhoGPT, enabling accurate legal Q&A and legal document retrieval.',
     category: 'backend',
-    technologies: getTechnologiesByIds(['java', 'spring-boot', 'postgresql', 'redis', 'apache-kafka', 'docker']),
-    sourceUrl: 'https://github.com/huynguyen/product-management',
-    demoUrl: 'https://product-management-demo.vercel.app',
+    technologies: getTechnologiesByIds(['python', 'flask', 'chromadb', 'transformers', 'apache-kafka', 'keycloak', 'docker']),
+    sourceUrl: 'https://github.com/huynguyen/legalwise',
+    demoUrl: '',
     images: [
-      { id: 'product-mgmt-1', url: '/images/projects/product-management.jpg', alt: 'Product Management System Dashboard', type: 'desktop' }
-    ],
-    featured: true,
-    status: 'completed',
-    startDate: '2024-01-15',
-    endDate: '2024-06-30',
-    highlights: [
-      'Microservices architecture with 8 independent services',
-      'Real-time data processing with Apache Kafka',
-      'Redis caching reducing database load by 70%',
-      'Docker containerization for scalable deployment'
-    ]
-  },
-  {
-    id: 'ecommerce-platform',
-    title: 'E-Commerce Platform',
-    description: 'Full-stack e-commerce solution with React frontend and Spring Boot backend. Includes payment integration, inventory management, and advanced search capabilities with Elasticsearch.',
-    category: 'fullstack',
-    technologies: getTechnologiesByIds(['react', 'typescript', 'java', 'spring-boot', 'elasticsearch', 'postgresql']),
-    sourceUrl: 'https://github.com/huynguyen/ecommerce-platform',
-    demoUrl: 'https://ecommerce-demo.vercel.app',
-    images: [
-      { id: 'ecommerce-1', url: '/images/projects/ecommerce-platform.jpg', alt: 'E-Commerce Platform Homepage', type: 'desktop' }
-    ],
-    featured: true,
-    status: 'completed',
-    startDate: '2023-09-01',
-    endDate: '2024-02-28',
-    highlights: [
-      'Advanced search with Elasticsearch',
-      'Payment integration with Stripe',
-      'Admin dashboard with real-time analytics',
-      'Responsive design optimized for mobile'
-    ]
-  },
-  {
-    id: 'ai-powered-chatbot',
-    title: 'AI-Powered Customer Service Bot',
-    description: 'Intelligent chatbot system integrating Large Language Models for customer service automation. Built with Python and deployed on AWS with auto-scaling capabilities.',
-    category: 'backend',
-    technologies: getTechnologiesByIds(['python', 'fastapi', 'openai-gpt', 'aws-lambda', 'dynamodb', 'docker']),
-    sourceUrl: 'https://github.com/huynguyen/ai-chatbot',
-    demoUrl: 'https://ai-chatbot-demo.herokuapp.com',
-    images: [
-      { id: 'ai-chatbot-1', url: '/images/projects/ai-chatbot.jpg', alt: 'AI Chatbot Interface', type: 'desktop' }
+      { id: 'legalwise-1', url: '/images/projects/legalwise.jpg', alt: 'LegalWise AI Chatbot Interface', type: 'desktop' }
     ],
     featured: true,
     status: 'completed',
     startDate: '2024-03-01',
-    endDate: '2024-07-15',
+    endDate: '2024-08-31',
     highlights: [
-      'GPT-4 integration for natural conversation',
-      'Serverless architecture on AWS',
-      'Multi-language support',
-      '95% customer satisfaction rate'
+      'RAG architecture for accurate legal Q&A',
+      'ChromaDB for semantic search',
+      'PhoGPT integration for Vietnamese language generation',
+      'Authentication & authorization with Keycloak'
     ]
   },
   {
-    id: 'task-management-app',
-    title: 'Task Management Dashboard',
-    description: 'Modern task management application with real-time collaboration features. Built with React and TypeScript frontend, featuring drag-and-drop functionality and team collaboration tools.',
-    category: 'frontend',
-    technologies: getTechnologiesByIds(['react', 'typescript', 'tailwind', 'socketio', 'vite', 'zustand']),
-    sourceUrl: 'https://github.com/huynguyen/task-management',
-    demoUrl: 'https://task-management-app.vercel.app',
+    id: 'e-signature-platform',
+    title: 'E-Signature Platform',
+    description: 'DocuSign-like platform for managing and signing documents online, with audit trails, multi-recipient workflows, and PDF form field management.',
+    category: 'fullstack',
+    technologies: getTechnologiesByIds(['spring-boot', 'react', 'mysql', 'redis', 'apache-kafka', 'pdfjs', 'docker']),
+    sourceUrl: 'https://github.com/huynguyen/esignature',
+    demoUrl: '',
     images: [
-      { id: 'task-mgmt-1', url: '/images/projects/task-management.jpg', alt: 'Task Management Dashboard', type: 'desktop' }
+      { id: 'esignature-1', url: '/images/projects/e-signature.jpg', alt: 'E-Signature Document Workflow', type: 'desktop' }
     ],
-    featured: false,
+    featured: true,
+    status: 'in-progress',
+    startDate: '2024-07-01',
+    highlights: [
+      'Full PDF viewing and field management',
+      'Multi-step signature workflows',
+      'Audit trail for compliance',
+      'Integration with Redis caching & Kafka messaging'
+    ]
+  },
+  {
+    id: 'waste-classification-ai',
+    title: 'Waste Classification with Mask R-CNN',
+    description: 'AI system for waste detection and classification using Detectron2 with TACO dataset and augmented images, supporting smart recycling initiatives.',
+    category: 'ai',
+    technologies: getTechnologiesByIds(['python', 'pytorch', 'detectron2', 'opencv', 'docker']),
+    sourceUrl: 'https://github.com/huynguyen/waste-classification',
+    demoUrl: '',
+    images: [
+      { id: 'waste-ai-1', url: '/images/projects/waste-classification.jpg', alt: 'Waste Classification AI Result', type: 'desktop' }
+    ],
+    featured: true,
     status: 'completed',
     startDate: '2024-05-01',
-    endDate: '2024-08-30',
+    endDate: '2024-07-30',
     highlights: [
-      'Real-time collaboration with Socket.io',
-      'Drag-and-drop task organization',
-      'Team member management',
-      'Dark/light theme support'
+      'Custom dataset augmentation',
+      'Mask R-CNN segmentation & classification',
+      'Evaluation for national scientific paper',
+      'Training pipeline optimization'
     ]
   },
   {
-    id: 'microservices-monitoring',
-    title: 'Microservices Monitoring System',
-    description: 'Comprehensive monitoring and observability platform for microservices. Features distributed tracing, metrics collection, and alerting with Grafana dashboards.',
-    category: 'backend',
-    technologies: getTechnologiesByIds(['java', 'spring-boot', 'grafana', 'prometheus', 'elasticsearch', 'kibana']),
-    sourceUrl: 'https://github.com/huynguyen/microservices-monitoring',
+    id: 'hijob-job-search',
+    title: 'HIJOB – Job Search Platform',
+    description: 'Job search and recruitment system powered by Elasticsearch for instant search and match-making between employers and job seekers.',
+    category: 'fullstack',
+    technologies: getTechnologiesByIds(['spring-boot', 'react', 'elasticsearch', 'mysql', 'docker']),
+    sourceUrl: 'https://github.com/huynguyen/hijob',
+    demoUrl: '',
     images: [
-      { id: 'monitoring-1', url: '/images/projects/monitoring-system.jpg', alt: 'Monitoring System Dashboard', type: 'desktop' }
-    ],
-    featured: false,
-    status: 'in-progress',
-    startDate: '2024-08-01',
-    highlights: [
-      'Distributed tracing across services',
-      'Custom Grafana dashboards',
-      'Automated alerting system',
-      'Performance metrics collection'
-    ]
-  },
-  {
-    id: 'mobile-expense-tracker',
-    title: 'Mobile Expense Tracker',
-    description: 'React Native mobile application for personal expense tracking with offline capabilities and data synchronization. Features budget planning and expense analytics.',
-    category: 'mobile',
-    technologies: getTechnologiesByIds(['react-native', 'typescript', 'sqlite', 'async-storage', 'chartjs']),
-    sourceUrl: 'https://github.com/huynguyen/expense-tracker-mobile',
-    images: [
-      { id: 'expense-tracker-1', url: '/images/projects/expense-tracker.jpg', alt: 'Expense Tracker Mobile App', type: 'mobile' }
+      { id: 'hijob-1', url: '/images/projects/hijob.jpg', alt: 'HIJOB Job Search Homepage', type: 'desktop' }
     ],
     featured: false,
     status: 'completed',
-    startDate: '2023-11-01',
-    endDate: '2024-01-31',
+    startDate: '2023-10-01',
+    endDate: '2024-02-28',
     highlights: [
-      'Offline-first architecture',
-      'Interactive expense charts',
-      'Budget tracking and alerts',
-      'Cross-platform compatibility'
+      'Elasticsearch for advanced search',
+      'Employer & candidate dashboards',
+      'Real-time job recommendations',
+      'Responsive web design'
     ]
   },
   {
-    id: 'identity-management-system',
-    title: 'Identity & Access Management',
-    description: 'Secure identity management system built with Keycloak integration. Provides single sign-on (SSO), role-based access control, and multi-factor authentication.',
+    id: 'banking-test-framework',
+    title: 'Automation Testing Framework for Banking',
+    description: 'Custom E2E automation testing framework using Karate for a large-scale banking platform, improving test coverage and reducing execution time.',
     category: 'backend',
-    technologies: getTechnologiesByIds(['keycloak', 'java', 'spring-security', 'postgresql', 'docker', 'oauth2']),
-    sourceUrl: 'https://github.com/huynguyen/identity-management',
+    technologies: getTechnologiesByIds(['karate', 'java', 'cucumber', 'jenkins']),
+    sourceUrl: 'https://github.com/huynguyen/banking-test-framework',
+    demoUrl: '',
     images: [
-      { id: 'identity-mgmt-1', url: '/images/projects/identity-management.jpg', alt: 'Identity Management System', type: 'desktop' }
+      { id: 'bank-test-1', url: '/images/projects/banking-test.jpg', alt: 'Banking Automation Test Dashboard', type: 'desktop' }
     ],
     featured: false,
     status: 'completed',
-    startDate: '2024-02-01',
-    endDate: '2024-05-31',
+    startDate: '2024-01-15',
+    endDate: '2024-05-30',
     highlights: [
-      'Single Sign-On (SSO) implementation',
-      'Multi-factor authentication',
-      'Role-based access control',
-      'LDAP integration support'
-    ]
-  },
-  {
-    id: 'data-processing-pipeline',
-    title: 'Real-time Data Processing Pipeline',
-    description: 'Scalable data processing pipeline using Apache Kafka for stream processing. Handles high-volume data ingestion and real-time analytics with fault tolerance.',
-    category: 'backend',
-    technologies: getTechnologiesByIds(['apache-kafka', 'python', 'apache-spark', 'elasticsearch', 'docker', 'kubernetes']),
-    sourceUrl: 'https://github.com/huynguyen/data-pipeline',
-    images: [
-      { id: 'data-pipeline-1', url: '/images/projects/data-pipeline.jpg', alt: 'Data Processing Pipeline', type: 'desktop' }
-    ],
-    featured: false,
-    status: 'completed',
-    startDate: '2023-08-01',
-    endDate: '2023-12-31',
-    highlights: [
-      'Processes 1M+ messages per minute',
-      'Fault-tolerant architecture',
-      'Real-time analytics dashboard',
-      'Auto-scaling with Kubernetes'
+      'Reusable Karate test modules',
+      'Automated reporting & CI/CD integration',
+      'Improved execution speed by 40%',
+      'Increased coverage for core banking features'
     ]
   }
 ];
+
 
 // Featured projects for hero section
 export const featuredProjects = projectsData.filter(project => project.featured);
